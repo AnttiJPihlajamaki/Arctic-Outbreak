@@ -1,0 +1,97 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class Weapon : MonoBehaviour
+{
+    public Transform barrel;
+    public GameObject projectile;
+
+    public int ammo = 60;
+    public int magazineSize = 20;
+    public int magazine = 0;
+
+    public float fireDelay = 0.1f;
+    public float fireDelayTimer = 0;
+
+    public bool canShoot = true;
+    public bool shooting = false;
+
+    public float spreadAngle = 3;
+
+    public int pellets = 1;
+
+    public float pelletDelay = 0.001f;
+
+    public float reloadTime = 2f;
+
+    // Start is called before the first frame update
+    void Start()
+    {
+        spreadAngle = spreadAngle / 2 * Mathf.Deg2Rad;
+        magazine = magazineSize;
+        ammo -= magazineSize;
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        if (Input.GetButtonDown("Fire1"))
+        {
+            shooting = true;
+        }
+        if (Input.GetButtonUp("Fire1"))
+        {
+            shooting = false;
+        }
+
+        if(transform.parent != null)
+        {
+            if (transform.parent.CompareTag("Player") && shooting && canShoot && magazine > 0)
+            {
+                canShoot = false;
+                StartCoroutine(Shoot());
+            }
+            if (transform.parent.CompareTag("Player") && magazine < magazineSize && Input.GetButtonDown("Reload"))
+            {
+                print("Reload");
+
+                canShoot = false;
+                StartCoroutine(Reload());
+            }
+        }
+
+        if (fireDelayTimer < fireDelay && !canShoot)
+        {
+            fireDelayTimer += Time.deltaTime;
+        }
+        if (fireDelayTimer >= fireDelay)
+        {
+            fireDelayTimer = 0;
+            canShoot = true;
+        }
+    }
+
+    public IEnumerator Shoot()
+    {
+        for(int i = 0 ; i<pellets ; i++)
+        {
+            GameObject instantiate = Instantiate(projectile, barrel.position, new Quaternion(0, 0, barrel.rotation.z + RandomNumberGenerator.Range(-spreadAngle, spreadAngle, i), barrel.rotation.w));
+            yield return new WaitForSeconds(pelletDelay);
+        }
+
+        magazine--;
+    }
+    public IEnumerator Reload()
+    {
+        canShoot = false;
+
+        yield return new WaitForSeconds(reloadTime);
+
+        ammo += magazine;
+        magazine = 0 + magazineSize;
+        ammo -= magazineSize;
+
+        canShoot = true;
+    }
+}

@@ -12,7 +12,13 @@ public class Movement : MonoBehaviour
 
     public Camera playerCamera;
 
+    public GameObject reticle;
+
     public Transform cameraTransform;
+
+    public float cameraDistanceFromGround = -10;
+
+    public float maxCameraDistance = 5;
 
 
     // Start is called before the first frame update
@@ -20,15 +26,18 @@ public class Movement : MonoBehaviour
     {
         playerRB = player.GetComponent<Rigidbody2D>();
         playerCamera = Camera.main;
+
+        Cursor.lockState = CursorLockMode.Confined;
+        Cursor.visible = false;
     }
 
     // Update is called once per frame
-    void Update()
+    void FixedUpdate()
     {
         PlayerMovement();
         PointToMouse();
 
-        playerCamera.transform.position = new Vector3(cameraTransform.position.x, cameraTransform.position.y, playerCamera.transform.position.z);
+        playerCamera.transform.position = new Vector3(cameraTransform.position.x, cameraTransform.position.y, cameraDistanceFromGround);
     }
 
     public void PlayerMovement()
@@ -46,12 +55,22 @@ public class Movement : MonoBehaviour
     {
 
         Vector2 mouse = playerCamera.ScreenToWorldPoint(Input.mousePosition);
-        Vector2 LookDir = mouse - playerRB.position;
+
+        reticle.transform.position = mouse;
+
+        Vector2 LookDir = mouse - new Vector2(transform.position.x, transform.position.y);
 
         float angle = Mathf.Atan2(LookDir.y, LookDir.x) * Mathf.Rad2Deg - 90f;
 
-        print(LookDir.x +", "+LookDir.y);
-
         playerRB.rotation = angle;
+
+        if(LookDir.magnitude / 2 <= maxCameraDistance)
+        {
+            cameraTransform.localPosition = new Vector3(0, LookDir.magnitude / 2, 0);
+        }
+        else
+        {
+            cameraTransform.localPosition = new Vector3(0, maxCameraDistance, 0);
+        }
     }
 }
