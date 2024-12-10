@@ -17,21 +17,91 @@ AnimationClip:
   m_PositionCurves: []
   m_ScaleCurves: []
   m_FloatCurves: []
-  m_PPtrCurves: []
-  m_SampleRate: 60
+  m_PPtrCurves:
+  - serializedVersion: 2
+    curve:
+    - time: 0
+      value: {fileID: 21300000, guid: 4fb947cdeb6fa4e4387191e619206a37, type: 3}
+    - time: 0.083333336
+      value: {fileID: 21300000, guid: 546887e267d733143aa2c38c75a5779e, type: 3}
+    - time: 0.16666667
+      value: {fileID: 21300000, guid: 4210cd6bb39cbb148876132a95bf6993, type: 3}
+    - time: 0.25
+      value: {fileID: 21300000, guid: 2f7a601fa8b21c44bb5bc544cbeae4de, type: 3}
+    - time: 0.33333334
+      value: {fileID: 21300000, guid: 176fde7e82bd36b438d8140a407188ea, type: 3}
+    - time: 0.41666666
+      value: {fileID: 21300000, guid: 9e150251d54cc3145ae204d13f873253, type: 3}
+    - time: 0.5
+      value: {fileID: 21300000, guid: 3d5dd70ffdff9724eb09337b140bd8f0, type: 3}
+    - time: 0.5833333
+      value: {fileID: 21300000, guid: 4ed8da5a1efc07248ad5ff95e2e1cd06, type: 3}
+    - time: 0.6666667
+      value: {fileID: 21300000, guid: be32fd1734e948e4aa1e84a53f45e0cf, type: 3}
+    - time: 0.75
+      value: {fileID: 21300000, guid: cfc4c2e9747197b4eb5a9842c6089f31, type: 3}
+    - time: 0.8333333
+      value: {fileID: 21300000, guid: 3f2afbd163911af4d8ed641d4845f90e, type: 3}
+    - time: 0.9166667
+      value: {fileID: 21300000, guid: ed90f412c4f96b945af41a9e68bc87f7, type: 3}
+    - time: 1
+      value: {fileID: 21300000, guid: 1621b9d22dc2d664fbf251075cfd1157, type: 3}
+    - time: 1.0833334
+      value: {fileID: 21300000, guid: 8cc302c95c565794aaa34ae3818af10e, type: 3}
+    - time: 1.1666666
+      value: {fileID: 21300000, guid: 71c3fe6cdd076e744b6aea8eb80d2e9a, type: 3}
+    - time: 1.25
+      value: {fileID: 21300000, guid: 0cb9838dd1f6ebd46853cf757f4bb3bf, type: 3}
+    - time: 1.3333334
+      value: {fileID: 21300000, guid: 3599789329e7ac844858ab29a5e8b063, type: 3}
+    - time: 1.4166666
+      value: {fileID: 21300000, guid: 30686b756f8d8624ba017b7484792f9d, type: 3}
+    attribute: m_Sprite
+    path: 
+    classID: 212
+    script: {fileID: 0}
+    flags: 2
+  m_SampleRate: 12
   m_WrapMode: 0
   m_Bounds:
     m_Center: {x: 0, y: 0, z: 0}
     m_Extent: {x: 0, y: 0, z: 0}
   m_ClipBindingConstant:
-    genericBindings: []
-    pptrCurveMapping: []
+    genericBindings:
+    - serializedVersion: 2
+      path: 0
+      attribute: 0
+      script: {fileID: 0}
+      typeID: 212
+      customType: 23
+      isPPtrCurve: 1
+      isIntCurve: 0
+      isSerializeReferenceCurve: 0
+    pptrCurveMapping:
+    - {fileID: 21300000, guid: 4fb947cdeb6fa4e4387191e619206a37, type: 3}
+    - {fileID: 21300000, guid: 546887e267d733143aa2c38c75a5779e, type: 3}
+    - {fileID: 21300000, guid: 4210cd6bb39cbb148876132a95bf6993, type: 3}
+    - {fileID: 21300000, guid: 2f7a601fa8b21c44bb5bc544cbeae4de, type: 3}
+    - {fileID: 21300000, guid: 176fde7e82bd36b438d8140a407188ea, type: 3}
+    - {fileID: 21300000, guid: 9e150251d54cc3145ae204d13f873253, type: 3}
+    - {fileID: 21300000, guid: 3d5dd70ffdff9724eb09337b140bd8f0, type: 3}
+    - {fileID: 21300000, guid: 4ed8da5a1efc07248ad5ff95e2e1cd06, type: 3}
+    - {fileID: 21300000, guid: be32fd1734e948e4aa1e84a53f45e0cf, type: 3}
+    - {fileID: 21300000, guid: cfc4c2e9747197b4eb5a9842c6089f31, type: 3}
+    - {fileID: 21300000, guid: 3f2afbd163911af4d8ed641d4845f90e, type: 3}
+    - {fileID: 21300000, guid: ed90f412c4f96b945af41a9e68bc87f7, type: 3}
+    - {fileID: 21300000, guid: 1621b9d22dc2d664fbf251075cfd1157, type: 3}
+    - {fileID: 21300000, guid: 8cc302c95c565794aaa34ae3818af10e, type: 3}
+    - {fileID: 21300000, guid: 71c3fe6cdd076e744b6aea8eb80d2e9a, type: 3}
+    - {fileID: 21300000, guid: 0cb9838dd1f6ebd46853cf757f4bb3bf, type: 3}
+    - {fileID: 21300000, guid: 3599789329e7ac844858ab29a5e8b063, type: 3}
+    - {fileID: 21300000, guid: 30686b756f8d8624ba017b7484792f9d, type: 3}
   m_AnimationClipSettings:
     serializedVersion: 2
     m_AdditiveReferencePoseClip: {fileID: 0}
     m_AdditiveReferencePoseTime: 0
     m_StartTime: 0
-    m_StopTime: 1
+    m_StopTime: 1.5
     m_OrientationOffsetY: 0
     m_Level: 0
     m_CycleOffset: 0
