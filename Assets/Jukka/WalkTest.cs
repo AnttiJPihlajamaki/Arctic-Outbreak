@@ -26,7 +26,7 @@ public class WalkTest : MonoBehaviour
 
         {
 
-            animator.SetTrigger("Animate");
+            animator.SetTrigger("animate");
 
         }
 
