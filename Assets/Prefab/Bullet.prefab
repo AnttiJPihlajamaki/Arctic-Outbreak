@@ -48,8 +48,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dbe0b5257c770bd4caf7a7d811f2db9c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  damage: 20
   velocity: 50
   trailTransform: {fileID: 0}
+  bloodStains:
+  - {fileID: 3386721953046796349, guid: 6416de4a8116a9f499777b30746b5857, type: 3}
+  - {fileID: 8624501630143403239, guid: c2d744f43eb2e854bba93a2d7ea6eb71, type: 3}
+  - {fileID: 4020262713669277926, guid: bc6376001f0523b4a93344c39065278b, type: 3}
 --- !u!50 &-8928092433498208577
 Rigidbody2D:
   serializedVersion: 4
@@ -329,7 +334,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_Sprite: {fileID: 21300000, guid: 6826fb1c8067a634095857dd84f8404a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0

@@ -68,6 +68,7 @@ public class EnemyAI : MonoBehaviour
 
             rb.freezeRotation = false;
             GetComponent<Collider2D>().isTrigger = true;
+            GetComponentInChildren<SpriteRenderer>().sortingOrder = 0;
             
         }
     }

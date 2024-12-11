@@ -8,6 +8,8 @@ public class Bullet : MonoBehaviour
     public float velocity = 50f;
     public Transform trailTransform;
 
+    public GameObject[] bloodStains;
+
     private void Start()
     {
         trailTransform = GetComponentInChildren<TrailRenderer>().transform;
@@ -23,6 +25,8 @@ public class Bullet : MonoBehaviour
         if (collision.gameObject.CompareTag("Enemy"))
         {
             collision.gameObject.GetComponent<EnemyAI>().health -= damage;
+
+            Instantiate(bloodStains[RandomNumberGenerator.Range(0, bloodStains.Length - 1)], transform.position, transform.rotation);
         }
 
         Destroy(gameObject);
