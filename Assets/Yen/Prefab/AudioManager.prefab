@@ -46,8 +46,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   sounds:
   - {fileID: 8300000, guid: bf07547e8cec1444b944dd5652f0b89e, type: 3}
+  - {fileID: 8300000, guid: 7d35296f63a33e043b78a88495069f23, type: 3}
+  - {fileID: 8300000, guid: cc7e42efc0d42ba438198f95025e3760, type: 3}
   soundNames:
   - Phone
+  - Click
+  - Captain1
   musicTracks:
   - {fileID: 8300000, guid: 20817d0add2a1dd499fe04ca4e0eec63, type: 3}
   - {fileID: 8300000, guid: 10b98ef2c0342f2439c136d0fe0ede40, type: 3}

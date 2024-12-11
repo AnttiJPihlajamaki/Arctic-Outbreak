@@ -5,6 +5,7 @@ using TMPro;
 
 public class Story : MonoBehaviour
 {
+    public GameObject next1;
     public TextMeshProUGUI storyText;
     // Start is called before the first frame update
     void Start()
@@ -17,5 +18,8 @@ public class Story : MonoBehaviour
     {
         yield return new WaitForSeconds(waitTime);
         storyText.text = "Captain: Hello?";
+        AudioManager.instance.PlaySound("Captain1");
+        yield return new WaitForSeconds(1.0f);
+        next1.SetActive(true);
     }
 }
