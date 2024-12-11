@@ -4,20 +4,17 @@ using UnityEngine;
 
 public class Bullet : MonoBehaviour
 {
-    public float speed = 10f;
-    public float speedVariation = 0.5f;
+    public float velocity = 50f;
     public Transform trailTransform;
 
     private void Start()
     {
-        speed *= RandomNumberGenerator.Range(speedVariation, 1f);
-
         trailTransform = GetComponentInChildren<TrailRenderer>().transform;
     }
 
     void Update()
     {
-        transform.Translate(Vector2.up * speed * Time.deltaTime);
+        transform.Translate(Vector2.up * velocity * Time.deltaTime);
     }
 
     private void OnCollisionEnter2D(Collision2D collision)

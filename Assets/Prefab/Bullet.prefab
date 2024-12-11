@@ -48,8 +48,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dbe0b5257c770bd4caf7a7d811f2db9c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 50
-  speedVariation: 0.75
+  velocity: 50
   trailTransform: {fileID: 0}
 --- !u!50 &-8928092433498208577
 Rigidbody2D:
@@ -93,7 +92,7 @@ CircleCollider2D:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 64
   m_LayerOverridePriority: 0
   m_ForceSendLayers:
     serializedVersion: 2

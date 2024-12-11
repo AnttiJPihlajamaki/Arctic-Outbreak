@@ -19,6 +19,8 @@ public class Weapon : MonoBehaviour
 
     public float spreadAngle = 3;
 
+    public float bulletVelocityVariation = 0.7f;
+
     public int pellets = 1;
 
     public float pelletDelay = 0.001f;
@@ -50,13 +52,12 @@ public class Weapon : MonoBehaviour
             if (transform.parent.CompareTag("Player") && shooting && canShoot && magazine > 0)
             {
                 canShoot = false;
-                StartCoroutine(Shoot());
+                Shoot();
             }
-            if (transform.parent.CompareTag("Player") && magazine < magazineSize && Input.GetButtonDown("Reload"))
+            if (transform.parent.CompareTag("Player") && magazine < magazineSize && Input.GetButtonDown("Fire3"))
             {
                 print("Reload");
 
-                canShoot = false;
                 StartCoroutine(Reload());
             }
         }
@@ -72,25 +73,38 @@ public class Weapon : MonoBehaviour
         }
     }
 
-    public IEnumerator Shoot()
+    public void Shoot()
     {
         for(int i = 0 ; i<pellets ; i++)
         {
             GameObject instantiate = Instantiate(projectile, barrel.position, new Quaternion(0, 0, barrel.rotation.z + RandomNumberGenerator.Range(-spreadAngle, spreadAngle, i), barrel.rotation.w));
-            yield return new WaitForSeconds(pelletDelay);
+            instantiate.GetComponent<Bullet>().velocity *= RandomNumberGenerator.Range(bulletVelocityVariation, 1, i);
         }
 
         magazine--;
     }
     public IEnumerator Reload()
     {
-        canShoot = false;
 
-        yield return new WaitForSeconds(reloadTime);
+        if(ammo > 0)
+        {
+            canShoot = false;
 
-        ammo += magazine;
-        magazine = 0 + magazineSize;
-        ammo -= magazineSize;
+            yield return new WaitForSeconds(reloadTime);
+        }
+
+        if(ammo + magazine >= magazineSize)
+        {
+            ammo += magazine;
+            magazine = 0 + magazineSize;
+            ammo -= magazineSize;
+        }
+        else if(ammo + magazine < magazineSize)
+        {
+            ammo += magazine;
+            magazine = 0 + ammo;
+            ammo = 0;
+        }
 
         canShoot = true;
     }
