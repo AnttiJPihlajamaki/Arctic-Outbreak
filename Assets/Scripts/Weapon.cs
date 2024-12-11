@@ -4,6 +4,8 @@ using UnityEngine;
 
 public class Weapon : MonoBehaviour
 {
+    public string weaponName = "Weapon";
+
     public Transform barrel;
     public GameObject projectile;
 
@@ -16,6 +18,7 @@ public class Weapon : MonoBehaviour
 
     public bool canShoot = true;
     public bool shooting = false;
+    public bool reloading = false;
 
     public float spreadAngle = 3;
 
@@ -85,10 +88,11 @@ public class Weapon : MonoBehaviour
     }
     public IEnumerator Reload()
     {
-
         if(ammo > 0)
         {
-            canShoot = false;
+            canShoot = false; 
+            reloading = true;
+
 
             yield return new WaitForSeconds(reloadTime);
         }
@@ -107,5 +111,6 @@ public class Weapon : MonoBehaviour
         }
 
         canShoot = true;
+        reloading = false;
     }
 }

@@ -9,6 +9,7 @@ public class Bullet : MonoBehaviour
     public Transform trailTransform;
 
     public GameObject[] bloodStains;
+    public GameObject bloodSpatter;
 
     private void Start()
     {
@@ -26,7 +27,14 @@ public class Bullet : MonoBehaviour
         {
             collision.gameObject.GetComponent<EnemyAI>().health -= damage;
 
+            if (!collision.gameObject.GetComponent<FieldOfView>().targetSeen)
+            {
+                collision.gameObject.GetComponent<FieldOfView>().targetSeen = true;
+            }
+
+            Instantiate(bloodSpatter, transform.position, transform.rotation);
             Instantiate(bloodStains[RandomNumberGenerator.Range(0, bloodStains.Length - 1)], transform.position, transform.rotation);
+
         }
 
         Destroy(gameObject);

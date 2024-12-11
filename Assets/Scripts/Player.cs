@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 public class Player : MonoBehaviour
@@ -28,6 +29,8 @@ public class Player : MonoBehaviour
 
     public Animator legsAnimator;
 
+    public TextMeshProUGUI healthCounter;
+
 
     // Start is called before the first frame update
     void Start()
@@ -41,8 +44,13 @@ public class Player : MonoBehaviour
 
     private void Update()
     {
-        if(health <= 0 && !dead)
+        if (health > 0)
         {
+            healthCounter.text = "+" + health;
+        }
+        else if (health <= 0 && !dead)
+        {
+            healthCounter.text = "Dead";
             dead = true;
             Destroy(reticle);
         }
@@ -55,6 +63,8 @@ public class Player : MonoBehaviour
         {
             legsAnimator.SetBool("Walking", false);
         }
+
+        
     }
 
     // Update is called once per frame

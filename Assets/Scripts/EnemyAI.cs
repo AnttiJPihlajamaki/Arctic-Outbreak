@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using Pathfinding;
+using UnityEngine.Rendering.Universal;
 
 public class EnemyAI : MonoBehaviour
 {
@@ -43,6 +44,10 @@ public class EnemyAI : MonoBehaviour
     void Update()
     {
         Animate();
+        if(fov.targetSeen && GetComponentInChildren<Light2D>())
+        {
+            GetComponentInChildren<Light2D>().enabled = false;
+        }
     }
 
     void OnPathComplete(Path p)
@@ -66,10 +71,12 @@ public class EnemyAI : MonoBehaviour
         {
             dead = true;
 
+            gameObject.layer = 0;
             rb.freezeRotation = false;
             GetComponent<Collider2D>().isTrigger = true;
             GetComponentInChildren<SpriteRenderer>().sortingOrder = 0;
-            
+            GetComponentInChildren<ShadowCaster2D>().enabled = false;
+
         }
     }
 
