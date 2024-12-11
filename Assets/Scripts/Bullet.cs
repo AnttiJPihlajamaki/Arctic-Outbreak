@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class Bullet : MonoBehaviour
 {
+    public float damage = 20f;
     public float velocity = 50f;
     public Transform trailTransform;
 
@@ -19,6 +20,11 @@ public class Bullet : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
+        if (collision.gameObject.CompareTag("Enemy"))
+        {
+            collision.gameObject.GetComponent<EnemyAI>().health -= damage;
+        }
+
         Destroy(gameObject);
     }
 

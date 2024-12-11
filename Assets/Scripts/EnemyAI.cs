@@ -6,6 +6,7 @@ using Pathfinding;
 public class EnemyAI : MonoBehaviour
 {
     public Transform target;
+    public Player player;
 
     public float speed = 200f;
     public float nextWaypointDistance = 3f;
@@ -16,17 +17,27 @@ public class EnemyAI : MonoBehaviour
 
     public Animator animator;
 
+    FieldOfView fov;
     Seeker seeker;
     Rigidbody2D rb;
+
+    public bool attacking = false;
+    public float attackRate = 0.5f;
+    public float attackRange = 2f;
+    public float attackDamage = 50f;
+
+    public float health = 200f;
+    public bool dead = false;
 
     // Start is called before the first frame update
     void Start()
     {
         seeker = GetComponent<Seeker>();
         rb = GetComponent<Rigidbody2D>();
+        fov = GetComponent<FieldOfView>();
+        player = FindObjectOfType<Player>();
 
         InvokeRepeating("UpdatePath", 0f, .5f);
-       
     }
 
     void Update()
@@ -46,45 +57,72 @@ public class EnemyAI : MonoBehaviour
     // Update is called once per frame
     void FixedUpdate()
     {
-        if(path == null) return;
+        if (health > 0 && fov.targetSeen && !player.dead)
+        {
+            MoveToTarget();
+            FaceTarget();
+        }
+        else if(health <= 0 && !dead)
+        {
+            dead = true;
 
-        if(currentWaypoint >= path.vectorPath.Count)
+            rb.freezeRotation = false;
+            GetComponent<Collider2D>().isTrigger = true;
+            
+        }
+    }
+
+    public void MoveToTarget()
+    {
+        if (path == null) return;
+
+        if (currentWaypoint >= path.vectorPath.Count)
         {
             reachedEndOfPath = true;
             return;
         }
-        else{
+        else
+        {
             reachedEndOfPath = false;
         }
 
         Vector2 direction = ((Vector2)path.vectorPath[currentWaypoint] - rb.position).normalized;
         Vector2 force = direction * speed * Time.deltaTime;
 
-        Vector2 facing = new Vector2(target.position.x, target.position.y) - rb.position;
-
-        float angle = Mathf.Atan2(facing.y, facing.x) * Mathf.Rad2Deg - 90f;
-
-        rb.rotation = angle;
-
         rb.AddForce(force);
 
         float distance = Vector2.Distance(rb.position, path.vectorPath[currentWaypoint]);
 
-        if(distance < nextWaypointDistance)
+        if (distance < nextWaypointDistance)
         {
             currentWaypoint++;
         }
     }
 
+    public void FaceTarget()
+    {
+        Vector2 facing = new Vector2(target.position.x, target.position.y) - rb.position;
+
+        float angle = Mathf.Atan2(facing.y, facing.x) * Mathf.Rad2Deg - 90f;
+
+        rb.rotation = angle;
+    }
+
     public void Animate()
     {
-        if(rb.velocity.magnitude > 1)
+        if (health <= 0)
+        {
+            animator.SetBool("Walk", false);
+            animator.SetBool("Idle", false);
+            animator.SetBool("Die", true);
+        }
+        else if (rb.velocity.magnitude > 1 && !attacking)
         {
             animator.SetBool("Walk", true);
             animator.SetBool("Idle", false);
             animator.SetBool("Die", false);
         }
-        else
+        else if(!attacking)
         {
             animator.SetBool("Walk", false);
             animator.SetBool("Idle", true);
@@ -93,19 +131,35 @@ public class EnemyAI : MonoBehaviour
 
         float distance = Vector2.Distance(rb.position, new Vector2(target.position.x, target.position.y));
 
-        if (distance < 4)
+        if (distance < attackRange && !attacking && health > 0)
         {
-            animator.SetBool("Walk", false);
-            animator.SetBool("Idle", false);
-            animator.SetBool("Die", false);
+            attacking = true;
 
-            animator.SetTrigger("Attack");
+            StartCoroutine(Attack());
         }
+    }
+
+    public IEnumerator Attack()
+    {
+        animator.SetBool("Walk", false);
+        animator.SetBool("Idle", false);
+        animator.SetBool("Die", false);
+
+        if (target.GetComponent<Player>())
+        {
+            target.GetComponent<Player>().health -= attackDamage;
+        }
+
+        animator.SetTrigger("Attack");
+
+        yield return new WaitForSeconds(attackRate);
+
+        attacking = false;
     }
 
     void UpdatePath()
     {
-        if (seeker.IsDone())
+        if (seeker.IsDone() && fov.targetSeen)
         {
             seeker.StartPath(rb.position, target.position, OnPathComplete);
         }

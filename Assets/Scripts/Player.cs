@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Movement : MonoBehaviour
+public class Player : MonoBehaviour
 {
     public float speed;
 
@@ -20,6 +20,14 @@ public class Movement : MonoBehaviour
 
     public float maxCameraDistance = 5;
 
+    public float health = 200f;
+
+    public bool dead = false;
+
+    public Rigidbody2D legsRB;
+
+    public Animator legsAnimator;
+
 
     // Start is called before the first frame update
     void Start()
@@ -31,12 +39,34 @@ public class Movement : MonoBehaviour
         Cursor.visible = false;
     }
 
+    private void Update()
+    {
+        if(health <= 0 && !dead)
+        {
+            dead = true;
+            Destroy(reticle);
+        }
+
+        if(playerRB.velocity.magnitude > 1)
+        {
+            legsAnimator.SetBool("Walking", true);
+        }
+        else
+        {
+            legsAnimator.SetBool("Walking", false);
+        }
+    }
+
     // Update is called once per frame
     void FixedUpdate()
     {
-        PlayerMovement();
-        PointToMouse();
+        if (!dead)
+        {
+            PlayerMovement();
+            PointToMouse();
+        }
 
+        legsRB.position = playerRB.position;
         playerCamera.transform.position = new Vector3(cameraTransform.position.x, cameraTransform.position.y, cameraDistanceFromGround);
     }
 
@@ -49,6 +79,9 @@ public class Movement : MonoBehaviour
         Vector2 movement = new Vector2(moveHorizontal, moveVertical);
         playerRB.velocity = movement * speed;
 
+        float angle = Mathf.Atan2(movement.y, movement.x) * Mathf.Rad2Deg - 90f;
+
+        legsRB.rotation = angle;
     }
 
     void PointToMouse()
@@ -58,7 +91,7 @@ public class Movement : MonoBehaviour
 
         reticle.transform.position = mouse;
 
-        Vector2 LookDir = mouse - new Vector2(transform.position.x, transform.position.y);
+        Vector2 LookDir = mouse - playerRB.position;
 
         float angle = Mathf.Atan2(LookDir.y, LookDir.x) * Mathf.Rad2Deg - 90f;
 

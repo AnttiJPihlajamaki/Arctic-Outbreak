@@ -7,22 +7,38 @@ public class Hand : MonoBehaviour
     public GameObject hand;
     public GameObject pickUpObject;
     public float throwForce;
+    public Player player;
 
     // Start is called before the first frame update
     void Start()
     {
-        
+        player = FindObjectOfType<Player>();
     }
 
     // Update is called once per frame
     void Update()
     {
-
-        if (Input.GetButtonDown("Fire2") && pickUpObject != null && hand.transform.childCount == 0)
+        if (!player.dead)
         {
-            PickUp(pickUpObject);
+            if (Input.GetButtonDown("Fire2") && pickUpObject != null && hand.transform.childCount == 0)
+            {
+                PickUp(pickUpObject);
+            }
+            else if (Input.GetButtonDown("Fire2") && hand.transform.childCount > 0)
+            {
+                GameObject pickUp = hand.transform.GetChild(0).gameObject;
+                Rigidbody2D pickUpRB = pickUp.GetComponent<Rigidbody2D>();
+
+                pickUp.transform.parent = null;
+                pickUpRB.isKinematic = false;
+                pickUp.GetComponent<Collider2D>().enabled = true;
+
+                pickUpRB.AddForce(gameObject.transform.up.normalized * throwForce);
+                pickUpRB.AddTorque(throwForce / 20);
+
+            }
         }
-        else if (Input.GetButtonDown("Fire2") && hand.transform.childCount > 0)
+        else if(hand.transform.childCount > 0)
         {
             GameObject pickUp = hand.transform.GetChild(0).gameObject;
             Rigidbody2D pickUpRB = pickUp.GetComponent<Rigidbody2D>();
@@ -32,8 +48,7 @@ public class Hand : MonoBehaviour
             pickUp.GetComponent<Collider2D>().enabled = true;
 
             pickUpRB.AddForce(gameObject.transform.up.normalized * throwForce);
-            pickUpRB.AddTorque(throwForce/20);
-
+            pickUpRB.AddTorque(throwForce / 20);
         }
     }
 
