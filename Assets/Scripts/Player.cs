@@ -30,6 +30,7 @@ public class Player : MonoBehaviour
     public Animator legsAnimator;
 
     public TextMeshProUGUI healthCounter;
+    public GameObject deathIndicator;
 
 
     // Start is called before the first frame update
@@ -47,21 +48,24 @@ public class Player : MonoBehaviour
         if (health > 0)
         {
             healthCounter.text = "+" + health;
+
+            if (playerRB.velocity.magnitude > 1)
+            {
+                legsAnimator.SetBool("Walking", true);
+            }
+            else
+            {
+                legsAnimator.SetBool("Walking", false);
+            }
         }
         else if (health <= 0 && !dead)
         {
             healthCounter.text = "Dead";
+            playerRB.constraints = RigidbodyConstraints2D.FreezeAll;
+            Destroy(legsRB.gameObject);
+            deathIndicator.SetActive(true);
             dead = true;
             Destroy(reticle);
-        }
-
-        if(playerRB.velocity.magnitude > 1)
-        {
-            legsAnimator.SetBool("Walking", true);
-        }
-        else
-        {
-            legsAnimator.SetBool("Walking", false);
         }
 
         
@@ -74,9 +78,9 @@ public class Player : MonoBehaviour
         {
             PlayerMovement();
             PointToMouse();
+            legsRB.position = playerRB.position;
         }
 
-        legsRB.position = playerRB.position;
         playerCamera.transform.position = new Vector3(cameraTransform.position.x, cameraTransform.position.y, cameraDistanceFromGround);
     }
 

@@ -295,10 +295,11 @@ MonoBehaviour:
   fireDelayTimer: 0
   canShoot: 1
   shooting: 0
+  reloading: 0
   spreadAngle: 15
   bulletVelocityVariation: 0.5
   pellets: 9
-  pelletDelay: 0.005
+  pelletDelay: 0
   reloadTime: 2
 --- !u!1 &1573754843831377413
 GameObject:

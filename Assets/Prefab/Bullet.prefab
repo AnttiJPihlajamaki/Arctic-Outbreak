@@ -49,7 +49,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dbe0b5257c770bd4caf7a7d811f2db9c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  damage: 20
+  damage: 12.5
   velocity: 50
   trailTransform: {fileID: 0}
   bloodStains:
