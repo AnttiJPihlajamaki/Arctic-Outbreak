@@ -92,7 +92,7 @@ public class EnemyAI : MonoBehaviour
             gameObject.layer = 0;
             rb.constraints = RigidbodyConstraints2D.FreezePosition;
             GetComponent<Collider2D>().isTrigger = true;
-            GetComponentInChildren<SpriteRenderer>().sortingOrder = 0;
+            GetComponentInChildren<SpriteRenderer>().sortingOrder = 1;
             GetComponentInChildren<ShadowCaster2D>().enabled = false;
             if(disableFOVLightOnDeath && GetComponentInChildren<Light2D>())
             {

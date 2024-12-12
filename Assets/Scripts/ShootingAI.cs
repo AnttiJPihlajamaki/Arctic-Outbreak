@@ -11,11 +11,15 @@ public class ShootingAI : EnemyAI
 
     public new void Update()
     {
-
         Animate();
         if (fov.targetSeen && GetComponentInChildren<Light2D>() && disableFOVLightOnDetection)
         {
             GetComponentInChildren<Light2D>().enabled = false;
+        }
+        if (fov.targetSeen && detectionSound)
+        {
+            detectionSound = false;
+            AudioManager.instance.CreateSound("Detect", transform);
         }
 
         ShootWeapon();
@@ -35,7 +39,7 @@ public class ShootingAI : EnemyAI
             gameObject.layer = 0;
             rb.constraints = RigidbodyConstraints2D.FreezePosition;
             GetComponent<Collider2D>().isTrigger = true;
-            GetComponentInChildren<SpriteRenderer>().sortingOrder = 0;
+            GetComponentInChildren<SpriteRenderer>().sortingOrder = 1;
             GetComponentInChildren<ShadowCaster2D>().enabled = false;
             if (disableFOVLightOnDeath && GetComponentInChildren<Light2D>())
             {

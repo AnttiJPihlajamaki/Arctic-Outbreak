@@ -97,7 +97,7 @@ GameObject:
   - component: {fileID: 3108858765765224511}
   - component: {fileID: 56897693505922722}
   m_Layer: 9
-  m_Name: Enemy
+  m_Name: Crawler
   m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -288,7 +288,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3223068743131764698, guid: a48f7744b961f804fb9518df1519fca6, type: 3}
       propertyPath: m_SortingOrder
-      value: 1
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3223068743131764698, guid: a48f7744b961f804fb9518df1519fca6, type: 3}
       propertyPath: m_Materials.Array.data[0]
@@ -383,7 +383,7 @@ MonoBehaviour:
   - {x: 0.08267941, y: -0.19382206, z: 0}
   m_ShapePathHash: -1799156877
   m_Mesh: {fileID: 0}
-  m_InstanceId: -922890
+  m_InstanceId: -104526
   m_LocalBounds:
     m_Center: {x: -0.16671394, y: 0.0046309233, z: 0}
     m_Extent: {x: 0.24939336, y: 0.19845298, z: 0}
