@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 public class AudioManager : MonoBehaviour
 {
     public static AudioManager instance;
@@ -29,17 +30,19 @@ public class AudioManager : MonoBehaviour
         soundSource = gameObject.AddComponent<AudioSource>();
         musicSource = gameObject.AddComponent<AudioSource>();
         musicSource.loop = true; // niin että musiikki looppaisi automaattisesti
+
     }
 
-    public void Start()
+    public void Update()
     {
         AudioSource[] audioSource = FindObjectsByType<AudioSource>(FindObjectsSortMode.None);
 
-        foreach(AudioSource source in audioSource)
+        foreach (AudioSource source in audioSource)
         {
             source.volume = audioVolume;
         }
     }
+
 
     public void PlaySound(string soundName)
     {
