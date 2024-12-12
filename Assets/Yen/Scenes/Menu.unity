@@ -752,7 +752,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &170942908
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3537,7 +3537,7 @@ MonoBehaviour:
   m_MinValue: 0
   m_MaxValue: 1
   m_WholeNumbers: 0
-  m_Value: 0
+  m_Value: 1
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls:
@@ -4774,12 +4774,12 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 77780515}
   - {fileID: 1075889642}
   - {fileID: 1870052638}
   - {fileID: 1585868696}
   - {fileID: 1799822592}
   - {fileID: 170942908}
-  - {fileID: 77780515}
   m_Father: {fileID: 1900347251}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -5532,8 +5532,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Tactical shooter where you are a highly skilled  soldier called to a Arctic
-    military base which is being attacked by a cryptids/monsters.\r\n\r\nInstructions:\r\n\r\nWASD
+  m_text: "A tactical shooter game where you are a highly skilled  soldier called
+    to a Arctic military base which is being attacked by a cryptids/monsters.\r\n\r\nInstructions:\r\n\r\nWASD
     or arrow keys = movement\r\nMouse = aiming\r\nLeft click = shoot\r\nRight click
     = pick up / throw weapon\r\nR key = reload\r\n   key = restart level"
   m_isRightToLeft: 0
