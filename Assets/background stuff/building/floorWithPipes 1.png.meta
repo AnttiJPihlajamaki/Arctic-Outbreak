@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 2eda40d4a45bfee4887b484aa7dae64f
+guid: 30f4c6a15e6085f4d801989c2159acec
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -93,50 +93,74 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 3
-    buildTarget: iPhone
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 3
-    buildTarget: WebGL
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 3
-    buildTarget: Android
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: lightFloorWithPipes_0
+      name: floorWithPipes 1_0
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 48
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c45decef9fc60b7478aefe082e5439ff
+      internalID: 408298572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: floorWithPipes 1_1
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 48
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ccc36f64322f38499790a12d476028d
+      internalID: 316780962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: floorWithPipes 1_2
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 48
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f8129b2def179b34690c9b3c2abf3b80
+      internalID: 204942305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: floorWithPipes 1_3
       rect:
         serializedVersion: 2
         x: 0
@@ -150,14 +174,77 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4dc39827784e3c0458f5c1b1600fe8a6
-      internalID: -1762979844
+      spriteID: 5e90db9f6a7a42d4cb2cec6136e323cd
+      internalID: 1447889496
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: lightFloorWithPipes_1
+      name: floorWithPipes 1_4
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 32
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 611ab253ca10f164a97f03f842ee52a2
+      internalID: 1315198580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: floorWithPipes 1_5
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 32
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 933b89baf8dd2194ca5d9a3467fd687e
+      internalID: -1986168192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: floorWithPipes 1_6
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 32
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: efc470a0fa3c5c84d82ab2bcd09471c3
+      internalID: 982171477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: floorWithPipes 1_7
       rect:
         serializedVersion: 2
         x: 0
@@ -171,14 +258,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 77400c6f95e1c214cb863cf598d719a9
-      internalID: 1966743703
+      spriteID: cc9a96846f0ede84bba0e2566daa43ec
+      internalID: -264833517
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: lightFloorWithPipes_2
+      name: floorWithPipes 1_8
       rect:
         serializedVersion: 2
         x: 16
@@ -192,14 +279,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 867678a0900e848458ad2280951ba429
-      internalID: -692903695
+      spriteID: a72e012435456764f8f280b58debf6f0
+      internalID: 1645631138
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: lightFloorWithPipes_3
+      name: floorWithPipes 1_9
       rect:
         serializedVersion: 2
         x: 32
@@ -213,14 +300,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 68718488b445bea468961c496e2ea505
-      internalID: -523731075
+      spriteID: ed38c310ae0045f4dba86f250bcd3d74
+      internalID: -1414508483
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: lightFloorWithPipes_4
+      name: floorWithPipes 1_10
       rect:
         serializedVersion: 2
         x: 48
@@ -234,14 +321,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b1d9e116a41697c4b97bee9e967042fc
-      internalID: -1947468693
+      spriteID: 6d970bce673245e45b99bcd118d6623a
+      internalID: 395113752
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: lightFloorWithPipes_5
+      name: floorWithPipes 1_11
       rect:
         serializedVersion: 2
         x: 0
@@ -255,14 +342,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6135582e5be09f648ab0638d01d5679e
-      internalID: 518232395
+      spriteID: ef25cf58da18a7f469811b7e5f968115
+      internalID: -1731225744
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: lightFloorWithPipes_6
+      name: floorWithPipes 1_12
       rect:
         serializedVersion: 2
         x: 16
@@ -276,14 +363,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6115206ed4028b1428b0db9f53d3ed15
-      internalID: 1312732932
+      spriteID: 8b370d5e27965da49bd5bb6df047d1dc
+      internalID: -1152524464
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: lightFloorWithPipes_7
+      name: floorWithPipes 1_13
       rect:
         serializedVersion: 2
         x: 32
@@ -297,14 +384,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e812f5a51a33fd2449e9ae5f1ab09cbf
-      internalID: 1861650834
+      spriteID: c23860cc729574d42a3f802ea9f8626b
+      internalID: 1197837891
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: lightFloorWithPipes_8
+      name: floorWithPipes 1_14
       rect:
         serializedVersion: 2
         x: 48
@@ -318,8 +405,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 238a3349aa787f04ea60702b2d4e6afd
-      internalID: -545609116
+      spriteID: 843ab4bc5e8803340a258b17762b0ab1
+      internalID: -538310446
       vertices: []
       indices: 
       edges: []
@@ -335,15 +422,21 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      lightFloorWithPipes_0: -1762979844
-      lightFloorWithPipes_1: 1966743703
-      lightFloorWithPipes_2: -692903695
-      lightFloorWithPipes_3: -523731075
-      lightFloorWithPipes_4: -1947468693
-      lightFloorWithPipes_5: 518232395
-      lightFloorWithPipes_6: 1312732932
-      lightFloorWithPipes_7: 1861650834
-      lightFloorWithPipes_8: -545609116
+      floorWithPipes 1_0: 408298572
+      floorWithPipes 1_1: 316780962
+      floorWithPipes 1_10: 395113752
+      floorWithPipes 1_11: -1731225744
+      floorWithPipes 1_12: -1152524464
+      floorWithPipes 1_13: 1197837891
+      floorWithPipes 1_14: -538310446
+      floorWithPipes 1_2: 204942305
+      floorWithPipes 1_3: 1447889496
+      floorWithPipes 1_4: 1315198580
+      floorWithPipes 1_5: -1986168192
+      floorWithPipes 1_6: 982171477
+      floorWithPipes 1_7: -264833517
+      floorWithPipes 1_8: 1645631138
+      floorWithPipes 1_9: -1414508483
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
