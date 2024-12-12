@@ -68,6 +68,21 @@ public class AudioManager : MonoBehaviour
         }
         Debug.LogWarning("Music track named " + musicName + " not found!");
     }
+    public bool IsMusicPlaying(string musicName)
+    {
+        for (int i = 0; i < musicNames.Length; i++)
+        {
+            if (musicNames[i] == musicName)
+            {
+                if (musicSource.clip == musicTracks[i])
+                {
+                    return true;
+                }
+            }
+        }
+        Debug.LogWarning("Music track named " + musicName + " not found!");
+        return false;
+    }
     public void PauseMusic()
     {
         if (musicSource.isPlaying)
