@@ -37,5 +37,11 @@ public class WinCondition : MonoBehaviour
             }
 
         }
+
+        if (Input.GetButtonDown("Cancel"))
+        {
+            SceneManager.LoadScene(0, LoadSceneMode.Single);
+        }
+
     }
 }

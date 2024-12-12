@@ -61,7 +61,7 @@ public class Weapon : MonoBehaviour
                 canShoot = false;
                 StartCoroutine(Shoot());
             }
-            if (transform.parent.CompareTag("Player") && magazine < magazineSize && Input.GetButtonDown("Fire3") && !reloading && !shooting)
+            if (transform.parent.CompareTag("Player") && magazine < magazineSize && Input.GetButtonDown("Fire3") && !reloading)
             {
                 print("Reload");
 
