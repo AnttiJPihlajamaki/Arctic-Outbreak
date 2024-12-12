@@ -45,7 +45,7 @@ public class Weapon : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (Input.GetButtonDown("Fire1") && !enemyWeapon)
+        if (Input.GetButtonDown("Fire1") && !enemyWeapon && !reloading)
         {
             shooting = true;
         }
@@ -61,7 +61,7 @@ public class Weapon : MonoBehaviour
                 canShoot = false;
                 StartCoroutine(Shoot());
             }
-            if (transform.parent.CompareTag("Player") && magazine < magazineSize && Input.GetButtonDown("Fire3") && !reloading)
+            if (transform.parent.CompareTag("Player") && magazine < magazineSize && Input.GetButtonDown("Fire3") && !reloading && !shooting)
             {
                 print("Reload");
 
