@@ -20,7 +20,7 @@ public class NextButton4 : MonoBehaviour
         thisButton.gameObject.GetComponent<Image>().enabled = false;
         AudioManager.instance.PlaySound("Staff2");
         storyText.text = "Staff: I saw them with my own eyes. They're bigger, faster—and angrier. We tried to hold them off, but nothing worked. We’re out of options, Captain.";
-        StartCoroutine(WaitAndAppear(11.7f));
+        StartCoroutine(WaitAndAppear(10.7f));
     }
     IEnumerator WaitAndAppear(float waitTime)
     {
