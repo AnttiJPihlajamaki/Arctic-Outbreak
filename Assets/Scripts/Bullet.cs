@@ -16,7 +16,7 @@ public class Bullet : MonoBehaviour
         trailTransform = GetComponentInChildren<TrailRenderer>().transform;
     }
 
-    void Update()
+    void FixedUpdate()
     {
         transform.Translate(Vector2.up * velocity * Time.deltaTime);
     }
@@ -31,6 +31,14 @@ public class Bullet : MonoBehaviour
             {
                 collision.gameObject.GetComponent<FieldOfView>().targetSeen = true;
             }
+
+            Instantiate(bloodSpatter, transform.position, transform.rotation);
+            Instantiate(bloodStains[RandomNumberGenerator.Range(0, bloodStains.Length - 1)], transform.position, transform.rotation);
+
+        }
+        if (collision.gameObject.CompareTag("Player"))
+        {
+            collision.gameObject.GetComponent<Player>().health -= damage;
 
             Instantiate(bloodSpatter, transform.position, transform.rotation);
             Instantiate(bloodStains[RandomNumberGenerator.Range(0, bloodStains.Length - 1)], transform.position, transform.rotation);

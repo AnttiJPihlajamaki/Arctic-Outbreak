@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -12,15 +13,15 @@ public class EnemyAI : MonoBehaviour
     public float speed = 200f;
     public float nextWaypointDistance = 3f;
 
-    Path path;
-    int currentWaypoint = 0;
-    bool reachedEndOfPath = false;
+    public Path path;
+    public int currentWaypoint = 0;
+    public bool reachedEndOfPath = false;
 
     public Animator animator;
 
-    FieldOfView fov;
-    Seeker seeker;
-    Rigidbody2D rb;
+    public FieldOfView fov;
+    public Seeker seeker;
+    public Rigidbody2D rb;
 
     public bool attacking = false;
     public float attackRate = 0.5f;
@@ -30,30 +31,37 @@ public class EnemyAI : MonoBehaviour
     public float health = 200f;
     public bool dead = false;
 
+    public bool disableFOVLightOnDetection = false;
+    public bool disableFOVLightOnDeath = true;
+
     public GameObject[] bloodStains;
     public GameObject bloodSpatter;
 
     // Start is called before the first frame update
-    void Start()
+    public void Start()
     {
         seeker = GetComponent<Seeker>();
         rb = GetComponent<Rigidbody2D>();
         fov = GetComponent<FieldOfView>();
         player = FindObjectOfType<Player>();
+        if(target == null)
+        {
+            target = player.transform;
+        }
 
         InvokeRepeating("UpdatePath", 0f, .5f);
     }
 
-    void Update()
+    public void Update()
     {
         Animate();
-        if(fov.targetSeen && GetComponentInChildren<Light2D>())
+        if(fov.targetSeen && GetComponentInChildren<Light2D>() && disableFOVLightOnDetection)
         {
             GetComponentInChildren<Light2D>().enabled = false;
         }
     }
 
-    void OnPathComplete(Path p)
+    public void OnPathComplete(Path p)
     {
         if (!p.error)
         {
@@ -63,7 +71,7 @@ public class EnemyAI : MonoBehaviour
     }
 
     // Update is called once per frame
-    void FixedUpdate()
+    public void FixedUpdate()
     {
         if (health > 0 && fov.targetSeen && !player.dead)
         {
@@ -79,6 +87,12 @@ public class EnemyAI : MonoBehaviour
             GetComponent<Collider2D>().isTrigger = true;
             GetComponentInChildren<SpriteRenderer>().sortingOrder = 0;
             GetComponentInChildren<ShadowCaster2D>().enabled = false;
+            if(disableFOVLightOnDeath && GetComponentInChildren<Light2D>())
+            {
+                GetComponentInChildren<Light2D>().enabled = false;
+            }
+
+            GetComponent<EnemyAI>().enabled = false;
 
         }
     }
@@ -156,11 +170,24 @@ public class EnemyAI : MonoBehaviour
 
         if (target.GetComponent<Player>())
         {
-            target.GetComponent<Player>().health -= attackDamage;
+
+            Player player = target.GetComponent<Player>();
+
+            player.health -= attackDamage;
 
             Instantiate(bloodSpatter, target.position, target.rotation);
 
             Instantiate(bloodStains[RandomNumberGenerator.Range(0, bloodStains.Length - 1)], target.position, target.rotation);
+
+            if (player.health <= 0 && target.GetComponent<Rigidbody2D>())
+            {
+                Rigidbody2D playerRB = target.GetComponent<Rigidbody2D>();
+
+                playerRB.angularDrag = 1f;
+                playerRB.drag = 1f;
+
+                playerRB.AddForce((playerRB.position - rb.position).normalized * 200f);
+            }
         }
 
         animator.SetTrigger("Attack");
@@ -170,7 +197,7 @@ public class EnemyAI : MonoBehaviour
         attacking = false;
     }
 
-    void UpdatePath()
+    public void UpdatePath()
     {
         if (seeker.IsDone() && fov.targetSeen)
         {

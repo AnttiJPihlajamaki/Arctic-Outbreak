@@ -48,6 +48,10 @@ public class Hand : MonoBehaviour
         {
             ThrowWeapon();
         }
+        else if (player.dead)
+        {
+            playerAnimator.SetBool("Dead", true);
+        }
 
         if(!player.dead && hand.transform.childCount > 0 && equippedWeapon == null)
         {

@@ -30,6 +30,8 @@ public class Weapon : MonoBehaviour
 
     public float reloadTime = 2f;
 
+    public bool enemyWeapon = false;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -41,26 +43,30 @@ public class Weapon : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (Input.GetButtonDown("Fire1"))
+        if (Input.GetButtonDown("Fire1") && !enemyWeapon)
         {
             shooting = true;
         }
-        if (Input.GetButtonUp("Fire1"))
+        if (Input.GetButtonUp("Fire1") && !enemyWeapon)
         {
             shooting = false;
         }
 
         if(transform.parent != null)
         {
-            if (transform.parent.CompareTag("Player") && shooting && canShoot && magazine > 0)
+            if ((transform.parent.CompareTag("Player")|| transform.parent.CompareTag("Enemy")) && shooting && canShoot && magazine > 0)
             {
                 canShoot = false;
                 StartCoroutine(Shoot());
             }
-            if (transform.parent.CompareTag("Player") && magazine < magazineSize && Input.GetButtonDown("Fire3"))
+            if (transform.parent.CompareTag("Player") && magazine < magazineSize && Input.GetButtonDown("Fire3") && !reloading)
             {
                 print("Reload");
 
+                StartCoroutine(Reload());
+            }
+            if(transform.parent.CompareTag("Enemy") && magazine == 0 && !reloading)
+            {
                 StartCoroutine(Reload());
             }
         }

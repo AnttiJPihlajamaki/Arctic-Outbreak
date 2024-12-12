@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class Player : MonoBehaviour
 {
@@ -32,6 +33,8 @@ public class Player : MonoBehaviour
     public TextMeshProUGUI healthCounter;
     public GameObject deathIndicator;
 
+    public int restartIndex;
+
 
     // Start is called before the first frame update
     void Start()
@@ -61,13 +64,17 @@ public class Player : MonoBehaviour
         else if (health <= 0 && !dead)
         {
             healthCounter.text = "Dead";
-            playerRB.constraints = RigidbodyConstraints2D.FreezeAll;
             Destroy(legsRB.gameObject);
             deathIndicator.SetActive(true);
+            GetComponentInChildren<SpriteRenderer>().sortingOrder = 0;
             dead = true;
             Destroy(reticle);
         }
 
+        if (Input.GetButtonDown("Restart"))
+        {
+            SceneManager.LoadScene(restartIndex, LoadSceneMode.Single);
+        }
         
     }
 

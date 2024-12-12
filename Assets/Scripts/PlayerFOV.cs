@@ -40,7 +40,7 @@ public class PlayerFOV : MonoBehaviour
         {
             for (int i = 0;  i < rangeCheck.Length; i++)
             {
-                Transform target = rangeCheck[0].transform;
+                Transform target = rangeCheck[i].transform;
 
                 Vector2 directionToTarget = (target.position - transform.position).normalized;
 
