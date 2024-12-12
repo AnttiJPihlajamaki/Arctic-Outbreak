@@ -198,7 +198,6 @@ public class EnemyAI : MonoBehaviour
                 playerRB.AddForce((playerRB.position - rb.position).normalized * 200f);
             }
         }
-        AudioManager.instance.CreateSound("Bite", transform);
 
         AudioManager.instance.CreateSound("Hit", target);
 

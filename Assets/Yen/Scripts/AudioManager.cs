@@ -30,6 +30,17 @@ public class AudioManager : MonoBehaviour
         musicSource = gameObject.AddComponent<AudioSource>();
         musicSource.loop = true; // niin että musiikki looppaisi automaattisesti
     }
+
+    public void Start()
+    {
+        AudioSource[] audioSource = FindObjectsByType<AudioSource>(FindObjectsSortMode.None);
+
+        foreach(AudioSource source in audioSource)
+        {
+            source.volume = audioVolume;
+        }
+    }
+
     public void PlaySound(string soundName)
     {
         for (int i = 0; i < soundNames.Length; i++)
