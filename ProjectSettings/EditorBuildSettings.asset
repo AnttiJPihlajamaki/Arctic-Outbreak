@@ -6,9 +6,18 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Yen/Scenes/Menu.unity
+    guid: fb2b1bd69a592f0499938b81ad7e695a
+  - enabled: 1
+    path: Assets/Yen/Scenes/Story.unity
+    guid: 2230b49ab300e094fa04802cd5fa5b93
+  - enabled: 1
     path: Assets/Scenes/base 1.unity
     guid: af2573de4ec769148a3fb8e976fca7df
   - enabled: 1
     path: Assets/Scenes/Level 1 Restart.unity
     guid: 08569c834757f2b469918e4c64201b1d
+  - enabled: 1
+    path: Assets/Yen/Scenes/Last.unity
+    guid: bbf332f35d9cfda458e5feb1a750fcfd
   m_configObjects: {}
