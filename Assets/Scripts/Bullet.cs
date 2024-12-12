@@ -37,7 +37,7 @@ public class Bullet : MonoBehaviour
             AudioManager.instance.CreateSound("Hit", transform);
 
         }
-        if (collision.gameObject.CompareTag("Player"))
+        else if (collision.gameObject.CompareTag("Player"))
         {
             collision.gameObject.GetComponent<Player>().health -= damage;
 
@@ -45,6 +45,10 @@ public class Bullet : MonoBehaviour
             Instantiate(bloodStains[RandomNumberGenerator.Range(0, bloodStains.Length - 1)], transform.position, transform.rotation);
             AudioManager.instance.CreateSound("Hit", transform);
 
+        }
+        else
+        {
+            AudioManager.instance.CreateSound("WallHit", transform);
         }
 
         Destroy(gameObject);

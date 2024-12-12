@@ -57,6 +57,14 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 46fc701d106df8d48a980cdba796d28f, type: 3}
   - {fileID: 8300000, guid: 4c3023fdef5ca544ca60a1c4c5f41233, type: 3}
   - {fileID: 8300000, guid: c02408ce3d0740a4ea0a4696290bbb4c, type: 3}
+  - {fileID: 8300000, guid: c3096a1b594923748a9bef4efc5dc6c4, type: 3}
+  - {fileID: 8300000, guid: 45e82846a9eec1a439b9bb1974568d03, type: 3}
+  - {fileID: 8300000, guid: 6937025b69fd04a479a5031d994b6e58, type: 3}
+  - {fileID: 8300000, guid: a314ba939d0f75c48be6e3c62057961c, type: 3}
+  - {fileID: 8300000, guid: ed55521fe97212644ad61ba31b563b92, type: 3}
+  - {fileID: 8300000, guid: 5983b5f0dd671724d840adc2c6f48c80, type: 3}
+  - {fileID: 8300000, guid: 6a9cbad37696286429b7240a17ae1a0b, type: 3}
+  - {fileID: 8300000, guid: 45942320d1d264e4a992b3740c1d44b5, type: 3}
   soundNames:
   - Phone
   - Click
@@ -70,11 +78,23 @@ MonoBehaviour:
   - Staff4
   - Captain5
   - Staff5
+  - Rifle1
+  - Rifle2
+  - Shotgun
+  - Hit
+  - Bite
+  - Detect
+  - MonsterDeath
+  - WallHit
   musicTracks:
   - {fileID: 8300000, guid: 20817d0add2a1dd499fe04ca4e0eec63, type: 3}
   - {fileID: 8300000, guid: 10b98ef2c0342f2439c136d0fe0ede40, type: 3}
+  - {fileID: 8300000, guid: 0945f67e538769e46935a6541ccb2239, type: 3}
   musicNames:
   - Game
   - Menu
+  - Battle
+  soundSource: {fileID: 0}
+  musicSource: {fileID: 0}
+  audioSourceInstantiate: {fileID: 1094609499570031786, guid: 7b05358950a4d844084a978144e521b2, type: 3}
   audioVolume: 1
-  mouseSensitivity: 1
