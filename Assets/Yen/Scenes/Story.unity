@@ -988,6 +988,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   next1: {fileID: 1868081291}
+  skipButton: {fileID: 1452169011}
   storyText: {fileID: 1322239621}
 --- !u!4 &971017944
 Transform:
@@ -1871,7 +1872,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1452169012
 RectTransform:
   m_ObjectHideFlags: 0

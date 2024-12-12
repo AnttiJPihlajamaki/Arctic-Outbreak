@@ -6,6 +6,7 @@ using TMPro;
 public class Story : MonoBehaviour
 {
     public GameObject next1;
+    public GameObject skipButton;
     public TextMeshProUGUI storyText;
     // Start is called before the first frame update
     void Start()
@@ -21,5 +22,6 @@ public class Story : MonoBehaviour
         AudioManager.instance.PlaySound("Captain1");
         yield return new WaitForSeconds(1.0f);
         next1.SetActive(true);
+        skipButton.SetActive(true);
     }
 }
