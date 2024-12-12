@@ -34,6 +34,7 @@ public class Bullet : MonoBehaviour
 
             Instantiate(bloodSpatter, transform.position, transform.rotation);
             Instantiate(bloodStains[RandomNumberGenerator.Range(0, bloodStains.Length - 1)], transform.position, transform.rotation);
+            AudioManager.instance.CreateSound("Hit", transform);
 
         }
         if (collision.gameObject.CompareTag("Player"))
@@ -42,6 +43,7 @@ public class Bullet : MonoBehaviour
 
             Instantiate(bloodSpatter, transform.position, transform.rotation);
             Instantiate(bloodStains[RandomNumberGenerator.Range(0, bloodStains.Length - 1)], transform.position, transform.rotation);
+            AudioManager.instance.CreateSound("Hit", transform);
 
         }
 

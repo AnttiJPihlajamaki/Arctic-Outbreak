@@ -37,6 +37,8 @@ public class EnemyAI : MonoBehaviour
     public GameObject[] bloodStains;
     public GameObject bloodSpatter;
 
+    public bool detectionSound = true;
+
     // Start is called before the first frame update
     public void Start()
     {
@@ -58,6 +60,11 @@ public class EnemyAI : MonoBehaviour
         if(fov.targetSeen && GetComponentInChildren<Light2D>() && disableFOVLightOnDetection)
         {
             GetComponentInChildren<Light2D>().enabled = false;
+        }
+        if(fov.targetSeen && detectionSound)
+        {
+            detectionSound = false;
+            AudioManager.instance.CreateSound("Detect", transform);
         }
     }
 
@@ -91,6 +98,8 @@ public class EnemyAI : MonoBehaviour
             {
                 GetComponentInChildren<Light2D>().enabled = false;
             }
+
+            AudioManager.instance.CreateSound("MonsterDeath", transform);
 
             GetComponent<EnemyAI>().enabled = false;
 
@@ -189,6 +198,9 @@ public class EnemyAI : MonoBehaviour
                 playerRB.AddForce((playerRB.position - rb.position).normalized * 200f);
             }
         }
+        AudioManager.instance.CreateSound("Bite", transform);
+
+        AudioManager.instance.CreateSound("Hit", target);
 
         animator.SetTrigger("Attack");
 

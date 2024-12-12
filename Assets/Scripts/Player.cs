@@ -44,6 +44,11 @@ public class Player : MonoBehaviour
 
         Cursor.lockState = CursorLockMode.Confined;
         Cursor.visible = false;
+
+        if (!AudioManager.instance.musicSource.isPlaying)
+        {
+            AudioManager.instance.PlayMusic("Battle");
+        }
     }
 
     private void Update()

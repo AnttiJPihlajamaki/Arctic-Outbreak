@@ -164,6 +164,7 @@ MonoBehaviour:
   - {fileID: 8624501630143403239, guid: c2d744f43eb2e854bba93a2d7ea6eb71, type: 3}
   - {fileID: 4020262713669277926, guid: bc6376001f0523b4a93344c39065278b, type: 3}
   bloodSpatter: {fileID: 2624353826345682299, guid: 864ce324d83f9da4fa937aebe8339d1e, type: 3}
+  detectionSound: 1
   weapon: {fileID: 7281133667668168009}
 --- !u!114 &7597661556130186422
 MonoBehaviour:
@@ -177,7 +178,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b469801534e6f7d42b35cd9aa204fe86, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  radius: 15
+  radius: 20
   angle: 45
   targetLayer:
     serializedVersion: 2
@@ -260,7 +261,7 @@ MonoBehaviour:
   m_PointLightInnerAngle: 35
   m_PointLightOuterAngle: 70
   m_PointLightInnerRadius: 0
-  m_PointLightOuterRadius: 15
+  m_PointLightOuterRadius: 20
   m_ShapeLightParametricSides: 5
   m_ShapeLightParametricAngleOffset: 0
   m_ShapeLightParametricRadius: 1
@@ -404,7 +405,7 @@ MonoBehaviour:
   - {x: 0.13154727, y: -0.20143986, z: 0}
   m_ShapePathHash: 1671182505
   m_Mesh: {fileID: 0}
-  m_InstanceId: 153928
+  m_InstanceId: -922832
   m_LocalBounds:
     m_Center: {x: 0.0029801726, y: -0.12564439, z: 0}
     m_Extent: {x: 0.13295531, y: 0.07579548, z: 0}

@@ -32,6 +32,8 @@ public class Weapon : MonoBehaviour
 
     public bool enemyWeapon = false;
 
+    public string soundName = "Rifle1";
+
     // Start is called before the first frame update
     void Start()
     {
@@ -89,10 +91,17 @@ public class Weapon : MonoBehaviour
             if(pelletDelay > 0)
             {
                 yield return new WaitForSeconds(pelletDelay);
+                AudioManager.instance.CreateSound(soundName, barrel);
             }
 
             GameObject instantiate = Instantiate(projectile, barrel.position, new Quaternion(0, 0, barrel.rotation.z + RandomNumberGenerator.Range(-spreadAngle, spreadAngle, i), barrel.rotation.w));
             instantiate.GetComponent<Bullet>().velocity *= RandomNumberGenerator.Range(bulletVelocityVariation, 1, i);
+        }
+
+        if(pelletDelay == 0)
+        {
+
+            AudioManager.instance.CreateSound(soundName, barrel);
         }
 
         magazine--;

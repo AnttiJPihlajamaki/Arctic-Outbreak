@@ -301,6 +301,8 @@ MonoBehaviour:
   pellets: 1
   pelletDelay: 0
   reloadTime: 2
+  enemyWeapon: 0
+  soundName: Rifle2
 --- !u!1 &3142241377888433673
 GameObject:
   m_ObjectHideFlags: 0

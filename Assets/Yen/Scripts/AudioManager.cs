@@ -8,10 +8,12 @@ public class AudioManager : MonoBehaviour
     [Header("Music")]
     public AudioClip[] musicTracks;
     public string[] musicNames;
-    private AudioSource soundSource;
-    private AudioSource musicSource;
+    public AudioSource soundSource;
+    public AudioSource musicSource;
+
+    public GameObject audioSourceInstantiate;
+
     public float audioVolume = 1;
-    public float mouseSensitivity = 1;
     private void Awake()
     {
         if (instance == null)
@@ -81,5 +83,24 @@ public class AudioManager : MonoBehaviour
         volume = Mathf.Clamp01(volume);
         musicSource.volume = volume;
         audioVolume = volume;
+    }
+
+    public void CreateSound(string soundName, Transform soundSource)
+    {
+        for (int i = 0; i < soundNames.Length; i++)
+        {
+            if (soundNames[i] == soundName)
+            {
+                GameObject instantiate = Instantiate(audioSourceInstantiate, soundSource.position, soundSource.rotation);
+                AudioSource instantiateAudioSource = instantiate.GetComponent<AudioSource>();
+
+                instantiateAudioSource.volume = audioVolume;
+
+                instantiateAudioSource.PlayOneShot(sounds[i]);
+
+                return;
+            }
+        }
+        Debug.LogWarning("Sound named " + soundName + " not found!");
     }
 }

@@ -245,6 +245,7 @@ MonoBehaviour:
   - {fileID: 8624501630143403239, guid: c2d744f43eb2e854bba93a2d7ea6eb71, type: 3}
   - {fileID: 4020262713669277926, guid: bc6376001f0523b4a93344c39065278b, type: 3}
   bloodSpatter: {fileID: 2624353826345682299, guid: 864ce324d83f9da4fa937aebe8339d1e, type: 3}
+  detectionSound: 1
 --- !u!114 &56897693505922722
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -382,7 +383,7 @@ MonoBehaviour:
   - {x: 0.08267941, y: -0.19382206, z: 0}
   m_ShapePathHash: -1799156877
   m_Mesh: {fileID: 0}
-  m_InstanceId: 156502
+  m_InstanceId: -922890
   m_LocalBounds:
     m_Center: {x: -0.16671394, y: 0.0046309233, z: 0}
     m_Extent: {x: 0.24939336, y: 0.19845298, z: 0}
