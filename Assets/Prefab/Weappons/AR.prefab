@@ -285,20 +285,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b2db2c5374964c044b6c4048245ef7bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  weaponName: Assault Rifle
+  weaponName: American Rifle
   barrel: {fileID: 1965175340013951840}
   projectile: {fileID: 1621998328124954116, guid: 1d14623d12285b848b2010273179f6f1, type: 3}
   ammo: 60
   magazineSize: 30
   magazine: 30
-  fireDelay: 0.085
+  fireDelay: 0.0625
   fireDelayTimer: 0
   canShoot: 1
   shooting: 0
+  reloading: 0
   spreadAngle: 3
   bulletVelocityVariation: 0.5
   pellets: 1
-  pelletDelay: 0.001
+  pelletDelay: 0
   reloadTime: 2
 --- !u!1 &3142241377888433673
 GameObject:
@@ -325,13 +326,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3142241377888433673}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 1, w: 0}
-  m_LocalPosition: {x: 0.21, y: 0.591, z: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.2, y: -0.3, z: 0}
   m_LocalScale: {x: 16, y: 4, z: 4}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 1876170221966906157}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 180}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &953498992355385176
 SpriteRenderer:
   m_ObjectHideFlags: 0

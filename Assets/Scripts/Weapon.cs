@@ -55,7 +55,7 @@ public class Weapon : MonoBehaviour
             if (transform.parent.CompareTag("Player") && shooting && canShoot && magazine > 0)
             {
                 canShoot = false;
-                Shoot();
+                StartCoroutine(Shoot());
             }
             if (transform.parent.CompareTag("Player") && magazine < magazineSize && Input.GetButtonDown("Fire3"))
             {
@@ -76,10 +76,15 @@ public class Weapon : MonoBehaviour
         }
     }
 
-    public void Shoot()
+    public IEnumerator Shoot()
     {
         for(int i = 0 ; i<pellets ; i++)
         {
+            if(pelletDelay > 0)
+            {
+                yield return new WaitForSeconds(pelletDelay);
+            }
+
             GameObject instantiate = Instantiate(projectile, barrel.position, new Quaternion(0, 0, barrel.rotation.z + RandomNumberGenerator.Range(-spreadAngle, spreadAngle, i), barrel.rotation.w));
             instantiate.GetComponent<Bullet>().velocity *= RandomNumberGenerator.Range(bulletVelocityVariation, 1, i);
         }

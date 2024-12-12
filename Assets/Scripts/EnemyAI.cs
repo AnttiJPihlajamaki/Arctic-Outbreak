@@ -30,6 +30,9 @@ public class EnemyAI : MonoBehaviour
     public float health = 200f;
     public bool dead = false;
 
+    public GameObject[] bloodStains;
+    public GameObject bloodSpatter;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -72,7 +75,7 @@ public class EnemyAI : MonoBehaviour
             dead = true;
 
             gameObject.layer = 0;
-            rb.freezeRotation = false;
+            rb.constraints = RigidbodyConstraints2D.FreezePosition;
             GetComponent<Collider2D>().isTrigger = true;
             GetComponentInChildren<SpriteRenderer>().sortingOrder = 0;
             GetComponentInChildren<ShadowCaster2D>().enabled = false;
@@ -109,9 +112,7 @@ public class EnemyAI : MonoBehaviour
 
     public void FaceTarget()
     {
-        Vector2 facing = new Vector2(target.position.x, target.position.y) - rb.position;
-
-        float angle = Mathf.Atan2(facing.y, facing.x) * Mathf.Rad2Deg - 90f;
+        float angle = Mathf.Atan2(rb.velocity.y, rb.velocity.x) * Mathf.Rad2Deg - 90f;
 
         rb.rotation = angle;
     }
@@ -156,6 +157,10 @@ public class EnemyAI : MonoBehaviour
         if (target.GetComponent<Player>())
         {
             target.GetComponent<Player>().health -= attackDamage;
+
+            Instantiate(bloodSpatter, target.position, target.rotation);
+
+            Instantiate(bloodStains[RandomNumberGenerator.Range(0, bloodStains.Length - 1)], target.position, target.rotation);
         }
 
         animator.SetTrigger("Attack");

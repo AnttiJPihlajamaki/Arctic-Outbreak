@@ -17,6 +17,7 @@ public class Hand : MonoBehaviour
     public TextMeshProUGUI reloadIndicator;
 
     public Weapon equippedWeapon;
+    public Animator playerAnimator;
 
     // Start is called before the first frame update
     void Start()
@@ -55,6 +56,8 @@ public class Hand : MonoBehaviour
 
         if(equippedWeapon != null)
         {
+            playerAnimator.SetBool("Weapon", true);
+
             weaponName.text = equippedWeapon.weaponName;
             ammoCounter.text = equippedWeapon.magazine + " / " + equippedWeapon.ammo;
             if (equippedWeapon.reloading)
@@ -68,6 +71,8 @@ public class Hand : MonoBehaviour
         }
         else
         {
+            playerAnimator.SetBool("Weapon", false);
+
             weaponName.text = "";
             ammoCounter.text = "";
             reloadIndicator.text = "";
@@ -75,7 +80,7 @@ public class Hand : MonoBehaviour
 
         if (pickUpObject != null)
         {
-            pickUpIndicator.text = pickUpObject.GetComponent<Weapon>().name;
+            pickUpIndicator.text = pickUpObject.GetComponent<Weapon>().weaponName;
         }
         else
         {
