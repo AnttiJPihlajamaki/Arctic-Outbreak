@@ -83,7 +83,11 @@ public class EnemyAI : MonoBehaviour
         if (health > 0 && fov.targetSeen && !player.dead)
         {
             MoveToTarget();
-            FaceTarget();
+
+            if(rb.velocity.magnitude > 0.5f)
+            {
+                FaceTarget();
+            }
         }
         else if(health <= 0 && !dead)
         {
