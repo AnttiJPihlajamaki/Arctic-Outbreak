@@ -8,6 +8,12 @@ public class Music : MonoBehaviour
     void Start()
     {
         AudioManager.instance.PlayMusic("Music");
+
+        if (!Cursor.visible)
+        {
+            Cursor.visible = true;
+            Cursor.lockState = CursorLockMode.None;
+        }
     }
 
     // Update is called once per frame
